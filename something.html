@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Girlfriend's Day ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff7eb3,#ff758c,#7f7fd5);
+overflow-x:hidden;
+color:white;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px;
+}
+
+.card{
+max-width:850px;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(18px);
+padding:40px;
+border-radius:25px;
+box-shadow:0 10px 40px rgba(0,0,0,.3);
+text-align:center;
+animation:fade 1.5s;
+}
+
+h1{
+font-family:"Great Vibes",cursive;
+font-size:70px;
+margin-bottom:10px;
+}
+
+h2{
+font-weight:300;
+margin-bottom:30px;
+}
+
+#text{
+font-size:20px;
+line-height:1.9;
+white-space:pre-wrap;
+text-align:left;
+min-height:300px;
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:white;
+color:#ff4b7d;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.heart{
+position:fixed;
+font-size:24px;
+animation:float 8s linear infinite;
+opacity:.8;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) rotate(0deg);}
+100%{transform:translateY(-120vh) rotate(360deg);}
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(30px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.final{
+display:none;
+margin-top:30px;
+font-size:28px;
+animation:fade 2s;
+}
+
+.small{
+margin-top:20px;
+font-size:18px;
+opacity:.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>PiHu ❤️</h1>
+<h2>Happy Girlfriend's Day</h2>
+
+<div id="text"></div>
+
+<button onclick="showEnding()">Continue ❤️</button>
+
+<div class="final" id="ending">
+❤️ Forever my favorite person. ❤️
+
+<div class="small">
+Thank you for these beautiful 10 months.<br><br>
+
+Here's to countless more memories, more laughter,
+more late-night talks, more hugs,
+and choosing each other every single day.
+
+I love you, PiHu. ❤️
+</div>
+</div>
+
+</div>
+
+<script>
+
+const message=`Hey PiHu,
+
+Happy Girlfriend's Day. ❤️
+
+It's honestly crazy how quickly these 10 months have gone by.
+
+Out of all the memories we've made, one that I'll never forget is the day I gathered the courage to propose to you.
+
+That moment changed everything for me.
+
+I was nervous, excited, overthinking everything...
+but saying those words was one of the best decisions I've ever made.
+
+Since then, you've become someone I think about every single day.
+
+Thank you for your smiles.
+Thank you for your kindness.
+Thank you for being patient with me.
+Thank you for making ordinary days feel special.
+
+I know we won't always have perfect days,
+but I promise I'll always choose us.
+
+No matter how many Girlfriend's Days come,
+I hope I'm still the one making you smile.
+
+You mean more to me than words can explain.
+
+Happy Girlfriend's Day, my love.
+
+❤️`;
+
+let i=0;
+
+function type(){
+if(i<message.length){
+document.getElementById("text").innerHTML+=message.charAt(i);
+i++;
+setTimeout(type,35);
+}
+}
+
+type();
+
+function showEnding(){
+document.getElementById("ending").style.display="block";
+}
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*25)+"px";
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
